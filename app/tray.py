@@ -9,6 +9,8 @@ from PySide6.QtGui import QAction
 
 from app.hotkey_dialog import HotkeyDialog
 from app.config import save_config
+from pathlib import Path
+from PySide6.QtGui import QAction, QIcon
 
 
 class TrayApp:
@@ -18,9 +20,12 @@ class TrayApp:
         self.config = config
         self.hotkey_manager = hotkey_manager
 
-        icon = QApplication.style().standardIcon(
-            QStyle.StandardPixmap.SP_ComputerIcon
+        icon_path = (
+                Path(__file__).resolve().parent.parent
+                / "resources"
+                / "CaptainClipboard.ico"
         )
+        icon = QIcon(str(icon_path))
 
         self.tray.setIcon(icon)
         self.tray.setToolTip("Captain Clipboard")
